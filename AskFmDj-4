@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASKFM DJ</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d19;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+h1{text-align:center;color:#16baff;letter-spacing:3px}
+.sub{text-align:center;color:#8295ae}
+.panel{
+ background:#111d30;border:1px solid #164a70;
+ border-radius:15px;padding:18px;margin:15px 0;
+}
+h3{color:#16baff;margin-top:0}
+input{
+ width:100%;padding:13px;margin:7px 0;
+ border:1px solid #245579;border-radius:9px;
+ background:#091321;color:white;font-size:15px;
+}
+button{
+ border:0;border-radius:10px;padding:13px;
+ background:#087dbb;color:white;font-weight:bold;
+ margin:5px 0;width:100%;font-size:15px;
+}
+button:active{background:#16baff}
+.play{background:#087e58}
+.stop{background:#a52c40}
+.status{text-align:center;color:#19d9a0}
+</style>
+</head>
+<body>
+
+<h1>ASKFM DJ</h1>
+<div class="sub">PROFESSIONAL RADIO STUDIO</div>
+
+<div class="panel">
+<h3>🎙️ YAYIN DURUMU</h3>
+<p class="status" id="status">Yayın kapalı</p>
+<button class="play" onclick="status.innerText='Bağlantı ayarları bekleniyor'">
+YAYINA BAŞLA
+</button>
+<button class="stop" onclick="status.innerText='Yayın kapalı'">
+YAYINI DURDUR
+</button>
+</div>
+
+<div class="panel">
+<h3>📡 SHOUTCAST V1</h3>
+<input id="ip" placeholder="Sunucu IP adresi">
+<input id="port" placeholder="Port">
+<input id="password" type="password" placeholder="Yayın şifresi">
+<button onclick="alert('Sunucu bilgileri girildi')">AYARLARI KAYDET</button>
+</div>
+
+<div class="panel">
+<h3>🎵 MÜZİK ÇALAR</h3>
+<input type="file" id="music" accept="audio/*" multiple>
+<audio id="audio" controls style="width:100%"></audio>
+<button onclick="audio.play()">MÜZİĞİ ÇAL</button>
+<button class="stop" onclick="audio.pause()">DURDUR</button>
+</div>
+
+<div class="panel">
+<h3>🎚️ DJ SES KONTROLÜ</h3>
+<label>Müzik sesi</label>
+<input type="range" min="0" max="100" value="80"
+oninput="audio.volume=this.value/100">
+<label>Mikrofon seviyesi</label>
+<input type="range" min="0" max="100" value="80">
+</div>
+
+<div class="sub">ASKFM DJ © 2026</div>
+
+<script>
+music.onchange=function(){
+ if(this.files.length){
+ audio.src=URL.createObjectURL(this.files[0]);
+ }
+};
+</script>
+</body>
+</html>
