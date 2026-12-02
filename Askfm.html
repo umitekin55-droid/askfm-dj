@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASKFM DJ</title>
+<style>
+body{background:#071b36;color:white;font-family:Arial;text-align:center;padding:18px}
+.box{background:#12345a;padding:20px;border-radius:15px;margin:15px auto;max-width:450px}
+input,button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:8px;box-sizing:border-box}
+button{background:#168cff;color:white;font-weight:bold}
+h1{color:#45b4ff}
+</style>
+</head>
+<body>
+<h1>ASKFM DJ</h1>
+<p>Mobil Radyo DJ Paneli</p>
+
+<div class="box">
+<h3>Shoutcast V1 Sunucu Ayarları</h3>
+<input id="host" placeholder="Sunucu adresi">
+<input id="port" placeholder="Port">
+<input id="pass" type="password" placeholder="Yayın şifresi">
+<input id="mount" placeholder="Mount / SID (varsa)">
+<p>Bu alanlar bağlantı bilgilerini hazırlamak içindir.</p>
+</div>
+
+<div class="box">
+<h3>Müzik Çalar</h3>
+<input type="file" id="music" accept="audio/*">
+<audio id="player" controls style="width:100%"></audio>
+<button onclick="document.getElementById('player').play()">ÇAL</button>
+<button onclick="document.getElementById('player').pause()">DURDUR</button>
+</div>
+
+<div class="box">
+<h3>Yayın Durumu</h3>
+<p id="status">Henüz yayın bağlantısı kurulmadı.</p>
+</div>
+
+<script>
+const music=document.getElementById('music');
+const player=document.getElementById('player');
+music.onchange=()=>{
+ if(music.files.length){
+ player.src=URL.createObjectURL(music.files[0]);
+ }
+};
+</script>
+</body>
+</html>
