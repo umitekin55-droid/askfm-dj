@@ -1,1 +1,170 @@
 
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DENİZFM DJ</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    padding:20px;
+    background:#07152d;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+.container {
+    max-width:450px;
+    margin:auto;
+    background:#102747;
+    padding:22px;
+    border-radius:18px;
+}
+
+h1 {
+    text-align:center;
+    color:#29c5ff;
+}
+
+.subtitle {
+    text-align:center;
+    color:#aaa;
+}
+
+label {
+    display:block;
+    margin-top:15px;
+}
+
+input, button {
+    width:100%;
+    padding:14px;
+    margin-top:7px;
+    border:0;
+    border-radius:9px;
+    font-size:16px;
+}
+
+input {
+    background:#eaf3ff;
+    color:#111;
+}
+
+button {
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.connect {
+    background:#00c878;
+    color:#001b12;
+    margin-top:22px;
+}
+
+.disconnect {
+    background:#e94343;
+    color:white;
+}
+
+.status {
+    margin-top:20px;
+    padding:15px;
+    text-align:center;
+    background:#07152d;
+    border-radius:10px;
+    color:#ffd34d;
+}
+
+.player {
+    margin-top:25px;
+    padding-top:15px;
+    border-top:1px solid #456;
+}
+
+audio {
+    width:100%;
+    margin-top:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎧 DENİZFM DJ</h1>
+<p class="subtitle">Mobil DJ Yayın Paneli</p>
+
+<label>Sunucu IP / Host</label>
+<input id="host" placeholder="Örn: 192.168.1.1">
+
+<label>Port</label>
+<input id="port" type="number" placeholder="Örn: 8000">
+
+<label>Yayın Şifresi</label>
+<input id="password" type="password" placeholder="Yayın şifresi">
+
+<label>SHOUTcast Sürümü</label>
+<input value="SHOUTcast V1" readonly>
+
+<button class="connect" onclick="connect()">
+CONNECT
+</button>
+
+<button class="disconnect" onclick="disconnect()">
+DISCONNECT
+</button>
+
+<div class="status" id="status">
+Yayın bağlantısı bekleniyor
+</div>
+
+<div class="player">
+<h3>🎵 Müzik Çalar</h3>
+
+<input type="file" id="music" accept="audio/*">
+
+<audio id="audio" controls></audio>
+</div>
+
+</div>
+
+<script>
+function connect() {
+    const host = document.getElementById("host").value.trim();
+    const port = document.getElementById("port").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!host || !port || !password) {
+        document.getElementById("status").innerText =
+        "Lütfen IP, port ve şifreyi girin!";
+        return;
+    }
+
+    document.getElementById("status").innerText =
+    "Ayarlar alındı. Gerçek yayın bağlantısı için SHOUTcast uyumlu yayın aktarımı gerekiyor.";
+}
+
+function disconnect() {
+    document.getElementById("status").innerText =
+    "Bağlantı kapatıldı.";
+}
+
+document.getElementById("music").addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (file) {
+        const url = URL.createObjectURL(file);
+        const audio = document.getElementById("audio");
+        audio.src = url;
+        audio.play();
+    }
+});
+</script>
+
+</body>
+</html>
